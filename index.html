@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For You ❤️</title>
+<style>
+  *{box-sizing:border-box;font-family: 'Segoe UI',sans-serif}
+  body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffe6ea,#fff);
+    overflow:hidden;
+  }
+
+  .scene{position:relative;text-align:center}
+
+  .envelope{
+    width:260px;
+    cursor:pointer;
+    transition:transform .5s ease;
+  }
+  .envelope:hover{transform:scale(1.05)}
+
+  .note{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:white;
+    padding:30px 25px;
+    border-radius:18px;
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+    width:320px;
+    transition:.5s cubic-bezier(.68,-.55,.27,1.55);
+  }
+  .note.show{transform:translate(-50%,-50%) scale(1)}
+
+  h2{margin-top:0;color:#ff4d6d}
+
+  .btns{margin-top:20px;display:flex;justify-content:space-around}
+
+  button{
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.2s;
+  }
+
+  #yes{background:#ff4d6d;color:white}
+  #yes:hover{transform:scale(1.1)}
+
+  #no{background:#eee;position:relative}
+
+  .heart{
+    position:fixed;
+    width:20px;
+    height:20px;
+    background:red;
+    transform:rotate(45deg);
+    animation:float 2.5s linear forwards;
+  }
+  .heart:before,.heart:after{
+    content:"";
+    position:absolute;
+    width:20px;height:20px;background:red;border-radius:50%;
+  }
+  .heart:before{top:-10px;left:0}
+  .heart:after{left:-10px;top:0}
+
+  @keyframes float{
+    0%{opacity:1;transform:translateY(0) rotate(45deg)}
+    100%{opacity:0;transform:translateY(-600px) rotate(45deg)}
+  }
+
+  .final{
+    position:fixed;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    font-size:40px;
+    color:#ff4d6d;
+    font-weight:bold;
+    text-align:center;
+    transition:.5s;
+  }
+  .final.show{transform:translate(-50%,-50%) scale(1)}
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <!-- Replace src with your envelope image file -->
+  <img src="envelope.png" class="envelope" id="envelope" />
+
+  <div class="note" id="note">
+    <h2>So… can I officially call you my Valentine?</h2>
+    <div class="btns">
+      <button id="yes">Yes ❤️</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+</div>
+
+<div class="final" id="final">You won my heart cutu putu 💖</div>
+
+<script>
+const envelope=document.getElementById('envelope');
+const note=document.getElementById('note');
+const noBtn=document.getElementById('no');
+const yesBtn=document.getElementById('yes');
+const final=document.getElementById('final');
+
+// open envelope
+
+envelope.onclick=()=>{
+  note.classList.add('show');
+};
+
+// impossible NO button
+
+noBtn.addEventListener('mouseover',moveNo);
+noBtn.addEventListener('click',moveNo);
+
+function moveNo(){
+  const i=Math.floor(Math.random()*300)-150;
+  const j=Math.floor(Math.random()*200)-100;
+  noBtn.style.transform=`translate(${i}px,${j}px)`;
+}
+
+// yes explosion
+
+yesBtn.onclick=()=>{
+  note.style.display='none';
+  for(let i=0;i<80;i++){
+    const heart=document.createElement('div');
+    heart.className='heart';
+    heart.style.left=Math.random()*window.innerWidth+'px';
+    heart.style.top=window.innerHeight+'px';
+    heart.style.animationDuration=(2+Math.random()*2)+'s';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+  }
+  setTimeout(()=>final.classList.add('show'),800);
+};
+</script>
+</body>
+</html>
